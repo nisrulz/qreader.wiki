@@ -69,3 +69,17 @@ qrEader.stop();
 ```java
 qrEader.releaseAndCleanup();
 ```
+
+> NOTE : 
+
+> 1. The library uses `android.permission.CAMERA` permission implicitly. For Android 
+platforms Marshmallow and above you need to make sure the permission is requested during  
+runtime and granted for QREader to function.
+
+> 2. The `onDetected(final String data)` function call returns the data string on a different
+ thread, so in order for you to show the result on the main thread you need to use a handler. 
+
+#####  Checkout the sample app for implementation
+
+
+P.S : You can use this nice [QR Code generator](https://www.the-qrcode-generator.com/) to test.
